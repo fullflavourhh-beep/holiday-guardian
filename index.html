@@ -5,37 +5,44 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title>Holiday Guardian</title>
 <style>
+@font-face{font-family:'National2';src:local('National2'),local('National 2');font-weight:400}
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
-  --blue:#0374da;--blue-dark:#004aa9;--blue-pale:#cde3f8;
-  --blue-light:#a8d0f0;--blue-text:#071a26;
-  --yellow:#ffbc2b;--yellow-dark:#cc9822;
-  --yellow-pale:#fff2d5;--yellow-light:#ffebbf;
-  --surface:#f2efe8;--white:#fff;--grey:#e4eaf0;
-  --success:#1a9e6e;--error:#d94040;
+  --blue:#0374da;
+  --blue-dark:#004aa9;
+  --blue-pale:#cde3f8;
+  --blue-light:#a8d0f0;
+  --blue-mid:#48a4ff;
+  --blue-text:#071a26;
+  --yellow:#ffbc2b;
+  --yellow-dark:#cc9822;
+  --yellow-pale:#fff2d5;
+  --yellow-light:#ffebbf;
+  --surface:#f2efe8;
+  --white:#ffffff;
+  --grey:#e4eaf0;
+  --success:#1a9e6e;
+  --error:#d94040;
 }
-html,body{height:100%;margin:0;padding:0;font-family:'Inter','Helvetica Neue',Arial,sans-serif;background:var(--white);color:var(--blue-text)}
-
-/* Screens — use display:none/flex instead of pointer-events trick */
-.screen{display:none;position:absolute;inset:0;flex-direction:column}
-.screen.active{display:flex}
-
-.progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--yellow);transition:width .5s ease;z-index:50}
-.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:50}
-.nav-dot{width:8px;height:8px;border-radius:50%;background:rgba(3,116,218,.25);cursor:pointer;transition:all .3s}
+html,body{height:100%;overflow:hidden}
+body{font-family:'National2','Inter','Helvetica Neue',Arial,sans-serif;background:var(--white);color:var(--blue-text)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .4s ease}
+.screen.active{opacity:1;pointer-events:all}
+.progress-bar{position:fixed;top:0;left:0;height:4px;background:var(--yellow);transition:width .5s ease;z-index:100}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:100}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:rgba(3,116,218,.2);cursor:pointer;transition:all .3s}
 .nav-dot.active{background:var(--blue);transform:scale(1.3)}
-
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:6px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all .2s;letter-spacing:.01em}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:6px;font-family:'National2','Inter','Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:all .2s;letter-spacing:.01em}
 .btn-primary{background:var(--yellow);color:var(--blue-text)}
 .btn-primary:hover{background:var(--yellow-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,188,43,.35)}
 .btn-blue{background:var(--blue);color:var(--white)}
 .btn-blue:hover{background:var(--blue-dark);transform:translateY(-1px)}
 
-/* ── S1 ── */
+/* ── SCREEN 1 ── */
 #s1{background:var(--blue);justify-content:center;align-items:center;padding:30px 24px}
 .s1-inner{max-width:700px;width:100%;text-align:center}
 .lh-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:6px 16px;margin-bottom:24px;color:rgba(255,255,255,.9);font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.lh-dot{width:10px;height:10px;background:var(--yellow);border-radius:50%;flex-shrink:0}
+.lh-dot{width:10px;height:10px;background:var(--yellow);border-radius:50%}
 h1.hero{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:10px}
 h1.hero span{color:var(--yellow)}
 .hero-sub{color:rgba(255,255,255,.75);font-size:1rem;margin-bottom:40px}
@@ -49,61 +56,61 @@ h1.hero span{color:var(--yellow)}
 @keyframes pulse-red{0%,100%{box-shadow:0 0 0 0 rgba(217,64,64,.5)}50%{box-shadow:0 0 0 10px rgba(217,64,64,0)}}
 .tl-label{font-size:.78rem;font-weight:700;color:rgba(255,255,255,.9);text-align:center;max-width:90px;line-height:1.3}
 .tl-sub{font-size:.7rem;color:rgba(255,255,255,.55);text-align:center;max-width:90px;line-height:1.3}
-.alert-bubble{background:rgba(217,64,64,.18);border:1px solid rgba(217,64,64,.5);border-radius:8px;padding:12px 18px;font-size:.82rem;color:#ffbbbb;margin-bottom:28px;opacity:0;transition:opacity .5s}
+.alert-bubble{background:rgba(217,64,64,.18);border:1px solid rgba(217,64,64,.5);border-radius:8px;padding:12px 18px;font-size:.82rem;color:#ffbbbb;margin-bottom:28px;opacity:0;transition:opacity .5s .8s}
 .alert-bubble.show{opacity:1}
 
-/* ── S2 ── */
+/* ── SCREEN 2 ── */
 #s2{background:var(--white);flex-direction:column}
 .s2-header{background:var(--blue);padding:22px 24px 20px;text-align:center;flex-shrink:0}
 .s2-header h2{color:var(--white);font-size:1.3rem;font-weight:800}
 .s2-header p{color:rgba(255,255,255,.7);font-size:.82rem;margin-top:4px}
 .pillars{display:flex;gap:14px;padding:20px 20px 10px;flex:1;overflow-y:auto}
-.pillar-card{flex:1;background:var(--white);border-radius:10px;border:2px solid var(--grey);overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,box-shadow .2s,transform .2s}
+.pillar-card{flex:1;background:var(--white);border-radius:10px;border:2px solid var(--grey);overflow:hidden;display:flex;flex-direction:column;transition:all .25s}
 .pillar-card:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 8px 24px rgba(3,116,218,.12)}
-.pc-head{padding:18px 16px 14px;text-align:center;background:var(--blue);flex-shrink:0}
+.pc-head{padding:18px 16px 14px;text-align:center;background:var(--blue)}
 .pc-emoji{font-size:2rem;margin-bottom:8px}
 .pc-num{font-size:.65rem;font-weight:700;color:rgba(255,255,255,.6);text-transform:uppercase;letter-spacing:.1em;margin-bottom:4px}
 .pc-title{font-size:.95rem;font-weight:800;color:var(--white);line-height:1.2}
 .pc-subtitle{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:3px}
 .pc-body{padding:14px;flex:1;display:flex;flex-direction:column;gap:10px}
 .pc-situation{font-size:.75rem;color:#555;font-style:italic;background:var(--surface);border-radius:6px;padding:8px 10px;line-height:1.4}
-.response-toggle{display:flex;border-radius:6px;overflow:hidden;border:1.5px solid var(--grey);font-size:.72rem;font-weight:700;flex-shrink:0}
-.rt-btn{flex:1;padding:7px 6px;text-align:center;cursor:pointer;transition:all .2s;color:#999;user-select:none}
+.response-toggle{display:flex;border-radius:6px;overflow:hidden;border:1.5px solid var(--grey);font-size:.72rem;font-weight:700}
+.rt-btn{flex:1;padding:7px 6px;text-align:center;cursor:pointer;transition:all .2s;color:#999}
 .rt-btn.active-std{background:#fef2f2;color:var(--error);border-right:1.5px solid var(--grey)}
 .rt-btn.active-gdn{background:var(--yellow-pale);color:#7a5a00}
 .response-box{font-size:.76rem;line-height:1.5;border-radius:8px;padding:10px 12px;flex:1}
 .response-std{background:#fff5f5;border:1.5px solid #ffd5d5;color:#8b3a3a}
 .response-gdn{background:var(--yellow-pale);border:1.5px solid var(--yellow-light);color:var(--blue-text)}
-.pulse-hint{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--blue);font-weight:600;justify-content:center;padding:6px 0;flex-shrink:0}
-.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0;animation:pulse-gold 1.4s infinite}
+.pulse-hint{display:flex;align-items:center;gap:6px;font-size:.68rem;color:var(--blue);font-weight:600;justify-content:center;padding:6px 0}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);animation:pulse-gold 1.4s infinite}
 @keyframes pulse-gold{0%,100%{box-shadow:0 0 0 0 rgba(255,188,43,.6)}50%{box-shadow:0 0 0 7px rgba(255,188,43,0)}}
 .s2-footer{padding:14px 20px;display:flex;justify-content:center;flex-shrink:0}
 
-/* ── S3 ── */
+/* ── SCREEN 3 ── */
 #s3{background:var(--white);justify-content:center;align-items:center;padding:24px}
 .quiz-wrap{max-width:600px;width:100%}
 .quiz-title{font-size:1.2rem;font-weight:800;color:var(--blue-text);text-align:center;margin-bottom:6px}
 .quiz-sub{font-size:.83rem;color:#555;text-align:center;margin-bottom:24px;line-height:1.4}
 .bubbles{display:flex;flex-direction:column;gap:14px}
-.bubble{background:var(--white);border:2.5px solid var(--grey);border-radius:10px 10px 10px 3px;padding:16px 18px;cursor:pointer;transition:all .2s;user-select:none}
+.bubble{background:var(--white);border:2.5px solid var(--grey);border-radius:10px 10px 10px 3px;padding:16px 18px;cursor:pointer;transition:all .25s}
 .bubble:hover{border-color:var(--blue);transform:translateX(4px);box-shadow:0 4px 16px rgba(3,116,218,.1)}
-.bubble.correct{border-color:var(--success)!important;background:#f0faf5;pointer-events:none}
-.bubble.incorrect{border-color:var(--error)!important;background:#fff5f5;pointer-events:none;opacity:.6}
-.bubble.disabled{pointer-events:none;opacity:.45}
+.bubble.correct{border-color:var(--success);background:#f0faf5;pointer-events:none}
+.bubble.incorrect{border-color:var(--error);background:#fff5f5;pointer-events:none;opacity:.6}
+.bubble.disabled{pointer-events:none;opacity:.5}
 .bubble-label{font-size:.7rem;font-weight:700;color:#aaa;letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px}
 .bubble-text{font-size:.87rem;line-height:1.45;color:var(--blue-text)}
 .feedback{margin-top:18px;border-radius:10px;padding:14px 18px;display:none;align-items:flex-start;gap:12px}
 .feedback.show{display:flex}
 .feedback.correct-fb{background:#f0faf5;border:2px solid var(--success)}
 .feedback.incorrect-fb{background:#fff5f5;border:2px solid var(--error)}
-.fb-icon{font-size:1.5rem;line-height:1;flex-shrink:0}
+.fb-icon{font-size:1.5rem;line-height:1}
 .fb-title{font-size:.88rem;font-weight:700;margin-bottom:3px}
 .fb-text{font-size:.8rem;line-height:1.45;color:#555}
 .q3-footer{display:flex;justify-content:center;margin-top:22px}
 
-/* ── S4 ── */
-#s4{background:var(--blue);justify-content:center;align-items:center;padding:28px 24px;text-align:center;position:relative}
-.pledge-inner{max-width:560px;width:100%;position:relative;z-index:2}
+/* ── SCREEN 4 ── */
+#s4{background:var(--blue);justify-content:center;align-items:center;padding:28px 24px;text-align:center}
+.pledge-inner{max-width:560px;width:100%}
 .shield{font-size:4rem;margin-bottom:12px}
 .pledge-eyebrow{font-size:.75rem;font-weight:700;color:var(--yellow);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
 .pledge-h{font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;color:var(--white);line-height:1.15;margin-bottom:16px}
@@ -113,11 +120,11 @@ h1.hero span{color:var(--yellow)}
 .pledge-action{background:rgba(255,255,255,.08);border-radius:8px;padding:14px 18px;margin-bottom:28px;font-size:.85rem;color:rgba(255,255,255,.85);line-height:1.5}
 .pledge-action span{color:var(--yellow);font-weight:700}
 .pledge-btn{font-size:1rem;padding:16px 36px;animation:pulse-gold 1.8s infinite}
-.confetti-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.confetti-wrap{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .conf{position:absolute;border-radius:2px;opacity:0;animation:fall 3s ease-in forwards}
 @keyframes fall{0%{opacity:1;transform:translateY(-10px) rotate(0)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
-.pledge-success{display:none;margin-top:20px}
-.pledge-success.show{display:block}
+.pledge-success{opacity:0;transition:opacity .5s;margin-top:20px}
+.pledge-success.show{opacity:1}
 </style>
 </head>
 <body>
@@ -125,13 +132,13 @@ h1.hero span{color:var(--yellow)}
 <div class="progress-bar" id="progressBar" style="width:0%"></div>
 <div class="nav" id="navDots"></div>
 
-<!-- S1 -->
+<!-- SCREEN 1 -->
 <div class="screen active" id="s1">
   <div class="s1-inner">
     <div class="lh-badge"><div class="lh-dot"></div>Holiday Guardian Training</div>
     <h1 class="hero">The Dream Behind<br><span>Every Booking</span></h1>
     <p class="hero-sub">Before we talk about what we do — let's talk about what's at stake.</p>
-    <div class="timeline">
+    <div class="timeline" id="timeline">
       <div class="tl-line" id="tlLine"></div>
       <div class="tl-node" id="node1">
         <div class="tl-icon">💰</div>
@@ -150,19 +157,21 @@ h1.hero span{color:var(--yellow)}
       </div>
     </div>
     <div class="alert-bubble" id="alertBubble">
-      📱 <strong>NOTIFICATION:</strong> &nbsp;"Your outbound flight has been cancelled."
+      <span>📱</span> <strong>NOTIFICATION:</strong> &nbsp;"Your outbound flight has been cancelled."
     </div>
-    <button class="btn btn-primary" onclick="goTo(2)">You're the Guardian. What happens next? →</button>
+    <button class="btn btn-primary" id="s1Next">You're the Guardian. What happens next? →</button>
   </div>
 </div>
 
-<!-- S2 -->
+<!-- SCREEN 2 -->
 <div class="screen" id="s2">
   <div class="s2-header">
     <h2>🛡️ The Guardian's Choice</h2>
     <p>Click each pillar. Compare the Standard Response vs the Guardian Response.</p>
   </div>
   <div class="pillars">
+
+    <!-- PILLAR 1 -->
     <div class="pillar-card">
       <div class="pc-head">
         <div class="pc-emoji">💰</div>
@@ -172,14 +181,16 @@ h1.hero span{color:var(--yellow)}
       </div>
       <div class="pc-body">
         <div class="pc-situation">📋 A customer is distraught over a £500 flight change fee.</div>
-        <div class="response-toggle">
-          <div class="rt-btn active-std" id="rt1-std" onclick="setResponse(1,'std')">❌ Standard</div>
-          <div class="rt-btn" id="rt1-gdn" onclick="setResponse(1,'gdn')">✅ Guardian</div>
+        <div class="response-toggle" id="rt1">
+          <div class="rt-btn active-std" onclick="setResponse(event,1,'std')">❌ Standard</div>
+          <div class="rt-btn" onclick="setResponse(event,1,'gdn')">✅ Guardian</div>
         </div>
-        <div class="response-box response-std" id="rb1">"The system shows a £500 fee. Do you want to pay or cancel?"</div>
+        <div class="response-box response-std" id="rb1"><strong>Agent says:</strong><br>"The system shows a £500 fee. Do you want to pay or cancel?"</div>
         <div class="pulse-hint" id="ph1"><div class="pulse-dot"></div>Click Guardian to see the difference</div>
       </div>
     </div>
+
+    <!-- PILLAR 2 -->
     <div class="pillar-card">
       <div class="pc-head">
         <div class="pc-emoji">🔗</div>
@@ -189,14 +200,16 @@ h1.hero span{color:var(--yellow)}
       </div>
       <div class="pc-body">
         <div class="pc-situation">📋 The airline has delayed a flight, knocking on to the customer's transfer.</div>
-        <div class="response-toggle">
-          <div class="rt-btn active-std" id="rt2-std" onclick="setResponse(2,'std')">❌ Standard</div>
-          <div class="rt-btn" id="rt2-gdn" onclick="setResponse(2,'gdn')">✅ Guardian</div>
+        <div class="response-toggle" id="rt2">
+          <div class="rt-btn active-std" onclick="setResponse(event,2,'std')">❌ Standard</div>
+          <div class="rt-btn" onclick="setResponse(event,2,'gdn')">✅ Guardian</div>
         </div>
-        <div class="response-box response-std" id="rb2">"You need to call the airline directly to rebook. Here is their number."</div>
+        <div class="response-box response-std" id="rb2"><strong>Agent says:</strong><br>"You need to call the airline directly to rebook. Here is their number."</div>
         <div class="pulse-hint" id="ph2"><div class="pulse-dot"></div>Click Guardian to see the difference</div>
       </div>
     </div>
+
+    <!-- PILLAR 3 -->
     <div class="pillar-card">
       <div class="pc-head">
         <div class="pc-emoji">🤝</div>
@@ -206,21 +219,22 @@ h1.hero span{color:var(--yellow)}
       </div>
       <div class="pc-body">
         <div class="pc-situation">📋 A customer arrives at the hotel to find their room has been downgraded without notice.</div>
-        <div class="response-toggle">
-          <div class="rt-btn active-std" id="rt3-std" onclick="setResponse(3,'std')">❌ Standard</div>
-          <div class="rt-btn" id="rt3-gdn" onclick="setResponse(3,'gdn')">✅ Guardian</div>
+        <div class="response-toggle" id="rt3">
+          <div class="rt-btn active-std" onclick="setResponse(event,3,'std')">❌ Standard</div>
+          <div class="rt-btn" onclick="setResponse(event,3,'gdn')">✅ Guardian</div>
         </div>
-        <div class="response-box response-std" id="rb3">"That's a hotel decision, not ours. You'll need to speak to the front desk directly."</div>
+        <div class="response-box response-std" id="rb3"><strong>Agent says:</strong><br>"That's a hotel decision, not ours. You'll need to speak to the front desk directly."</div>
         <div class="pulse-hint" id="ph3"><div class="pulse-dot"></div>Click Guardian to see the difference</div>
       </div>
     </div>
+
   </div>
   <div class="s2-footer">
     <button class="btn btn-blue" onclick="goTo(3)">Now put it into practice →</button>
   </div>
 </div>
 
-<!-- S3 -->
+<!-- SCREEN 3 -->
 <div class="screen" id="s3">
   <div class="quiz-wrap">
     <div class="quiz-title">🎯 Spot the Dead End</div>
@@ -239,14 +253,14 @@ h1.hero span{color:var(--yellow)}
         <div class="bubble-text">"I've identified the issue and I'm already working on a solution. I'll provide you with three alternatives in the next ten minutes."</div>
       </div>
     </div>
-    <div class="feedback correct-fb" id="feedbackCorrect">
+    <div class="feedback" id="feedbackCorrect">
       <div class="fb-icon">🏆</div>
       <div>
         <div class="fb-title" style="color:var(--success)">That's Total Ownership!</div>
         <div class="fb-text">Agent C steps in, leads the situation, gives a clear timeframe, and eliminates the dead end. <strong>This is the Guardian in action.</strong></div>
       </div>
     </div>
-    <div class="feedback incorrect-fb" id="feedbackIncorrect">
+    <div class="feedback" id="feedbackIncorrect">
       <div class="fb-icon">⚠️</div>
       <div>
         <div class="fb-title" style="color:var(--error)">Dead End Detected</div>
@@ -259,7 +273,7 @@ h1.hero span{color:var(--yellow)}
   </div>
 </div>
 
-<!-- S4 -->
+<!-- SCREEN 4 -->
 <div class="screen" id="s4">
   <div class="confetti-wrap" id="confettiWrap"></div>
   <div class="pledge-inner">
@@ -283,13 +297,12 @@ h1.hero span{color:var(--yellow)}
 </div>
 
 <script>
-const SCREENS=['s1','s2','s3','s4'];
-const PROGRESS=[10,35,68,100];
+const screens=['s1','s2','s3','s4'];
+const progress=[0,33,66,100];
 let cur=0;
 
-// Nav dots
 const nd=document.getElementById('navDots');
-SCREENS.forEach((_,i)=>{
+screens.forEach((_,i)=>{
   const d=document.createElement('div');
   d.className='nav-dot'+(i===0?' active':'');
   d.onclick=()=>goTo(i+1);
@@ -298,64 +311,66 @@ SCREENS.forEach((_,i)=>{
 
 function goTo(n){
   const idx=n-1;
-  if(idx<0||idx>=SCREENS.length)return;
-  document.getElementById(SCREENS[cur]).classList.remove('active');
+  if(idx<0||idx>=screens.length)return;
+  document.getElementById(screens[cur]).classList.remove('active');
   cur=idx;
-  document.getElementById(SCREENS[cur]).classList.add('active');
-  document.getElementById('progressBar').style.width=PROGRESS[cur]+'%';
+  document.getElementById(screens[cur]).classList.add('active');
+  document.getElementById('progressBar').style.width=progress[cur]+'%';
   document.querySelectorAll('.nav-dot').forEach((d,i)=>d.classList.toggle('active',i===cur));
 }
 
-// S1 animation
-setTimeout(()=>{
-  document.getElementById('node1').classList.add('show');
+window.addEventListener('load',()=>{
   setTimeout(()=>{
-    document.getElementById('node2').classList.add('show');
-    document.getElementById('tlLine').style.width='50%';
-  },700);
-  setTimeout(()=>{
-    document.getElementById('node3').classList.add('show');
-    document.getElementById('tlLine').style.width='100%';
-    setTimeout(()=>document.getElementById('alertBubble').classList.add('show'),500);
-  },1400);
-},500);
+    document.getElementById('node1').classList.add('show');
+    setTimeout(()=>{
+      document.getElementById('node2').classList.add('show');
+      document.getElementById('tlLine').style.width='50%';
+    },700);
+    setTimeout(()=>{
+      document.getElementById('node3').classList.add('show');
+      document.getElementById('tlLine').style.width='100%';
+      setTimeout(()=>document.getElementById('alertBubble').classList.add('show'),400);
+    },1400);
+  },400);
+});
+document.getElementById('s1Next').onclick=()=>goTo(2);
 
-// Pillar responses
-const GDN=[
-  '"I understand this is a significant amount of money you\'ve worked hard to save. I am going to investigate every possible alternative to protect your budget — because I treat your holiday fund as if it were my own."',
-  '"I\'m glad we could sort out the flight delay. I also went ahead and adjusted your transfer time, so you won\'t have a bad surprise at the airport."',
-  '"I\'m really sorry — you booked a specific room and that\'s what you deserve. I\'m contacting the hotel right now on your behalf. You shouldn\'t have to fight this battle at the front desk on the first night of your holiday."'
+const gdnText=[
+  '<strong>Guardian says:</strong><br>"I understand this is a significant amount of money you\'ve worked hard to save. I am going to investigate every possible alternative to protect your budget — because I treat your holiday fund as if it were my own."',
+  '<strong>Guardian says:</strong><br>"I\'m glad we could sort out the flight delay. I also went ahead and adjusted your transfer time, so you won\'t have a bad surprise at the airport."',
+  '<strong>Guardian says:</strong><br>"I\'m really sorry to hear that — you booked a specific room and that\'s what you deserve. I\'m contacting the hotel right now on your behalf to resolve this. You shouldn\'t have to fight this battle at the front desk on the first night of your holiday."'
 ];
-const STD=[
-  '"The system shows a £500 fee. Do you want to pay or cancel?"',
-  '"You need to call the airline directly to rebook. Here is their number."',
-  '"That\'s a hotel decision, not ours. You\'ll need to speak to the front desk directly."'
+const stdText=[
+  '<strong>Agent says:</strong><br>"The system shows a £500 fee. Do you want to pay or cancel?"',
+  '<strong>Agent says:</strong><br>"You need to call the airline directly to rebook. Here is their number."',
+  '<strong>Agent says:</strong><br>"That\'s a hotel decision, not ours. You\'ll need to speak to the front desk directly."'
 ];
 
-function setResponse(n,type){
+function setResponse(e,n,type){
+  e.stopPropagation();
   const box=document.getElementById('rb'+n);
-  const sBtn=document.getElementById('rt'+n+'-std');
-  const gBtn=document.getElementById('rt'+n+'-gdn');
+  const btns=document.getElementById('rt'+n).querySelectorAll('.rt-btn');
   const hint=document.getElementById('ph'+n);
   if(type==='gdn'){
     box.className='response-box response-gdn';
-    box.textContent=GDN[n-1];
-    sBtn.className='rt-btn';
-    gBtn.className='rt-btn active-gdn';
+    box.innerHTML=gdnText[n-1];
+    btns[0].className='rt-btn';btns[1].className='rt-btn active-gdn';
     hint.innerHTML='<div class="pulse-dot"></div>Guardian mindset unlocked ✓';
     hint.style.color='var(--success)';
   } else {
     box.className='response-box response-std';
-    box.textContent=STD[n-1];
-    sBtn.className='rt-btn active-std';
-    gBtn.className='rt-btn';
+    box.innerHTML=stdText[n-1];
+    btns[0].className='rt-btn active-std';btns[1].className='rt-btn';
     hint.innerHTML='<div class="pulse-dot"></div>Click Guardian to see the difference';
     hint.style.color='var(--blue)';
   }
 }
 
-// Quiz
 let answered=false;
+const incorrectMsgs={
+  A:'This is a Dead End. Blaming an external provider leaves the customer stranded with no one in their corner.',
+  B:'This is a Half-Measure. Processing the refund is only the first step — the customer still has no way to reach their destination.'
+};
 function checkAnswer(opt){
   if(answered)return;
   answered=true;
@@ -365,28 +380,26 @@ function checkAnswer(opt){
     else b.classList.add('disabled');
   });
   if(opt==='C'){
-    document.getElementById('feedbackCorrect').classList.add('show');
+    document.getElementById('feedbackCorrect').classList.add('show','correct-fb');
     document.getElementById('q3Footer').style.display='flex';
   } else {
-    const msgs={
-      A:'This is a Dead End. Blaming an external provider leaves the customer stranded with no one in their corner. Try again.',
-      B:'This is a Half-Measure. Processing the refund is only the first step — the customer still has no way to get there. Try again.'
-    };
-    document.getElementById('incorrectMsg').textContent=msgs[opt];
-    document.getElementById('feedbackIncorrect').classList.add('show');
+    document.getElementById('incorrectMsg').textContent=incorrectMsgs[opt]+' Try again.';
+    document.getElementById('feedbackIncorrect').classList.add('show','incorrect-fb');
     setTimeout(()=>{
       answered=false;
       ['A','B','C'].forEach(x=>document.getElementById('b'+x).classList.remove('correct','incorrect','disabled'));
-      document.getElementById('feedbackIncorrect').classList.remove('show');
-    },2500);
+      document.getElementById('feedbackIncorrect').classList.remove('show','incorrect-fb');
+    },2400);
   }
 }
 
-// Pledge
 function takePledge(){
   document.getElementById('pledgeBtn').style.display='none';
   document.getElementById('pledgeSuccess').classList.add('show');
   document.getElementById('progressBar').style.width='100%';
+  spawnConfetti();
+}
+function spawnConfetti(){
   const w=document.getElementById('confettiWrap');
   const cols=['#ffbc2b','#ffffff','#0374da','#fff2d5','#a8d0f0'];
   for(let i=0;i<70;i++){
